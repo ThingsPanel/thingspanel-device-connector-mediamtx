@@ -10,7 +10,7 @@
 | 真实 WebRTC | Chrome headless 经 /rtc/ 子路径与 WHEP 播放，实际尺寸 320×180，捕获 12 个解码帧；API 读者数 2 |
 | 断流恢复 | 停止合成发布后 online=false；重启发布后 online=true，原浏览器自动重新建立播放，媒体时间继续增长 |
 | 容器运行 | 本机 Docker 服务在准备期间断开；改由 [GitHub Actions 52414592789](https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx/actions/runs/52414592789) 验证 amd64 原生与 arm64 QEMU：非 root、只读根、drop-all capabilities、0.5CPU/128MiB 下健康和表单通过。固定摘要及架构镜像 ID 见 release/0.1.0/image-verification.json |
-| 平台安装/遥测读回 | 未通过：已有本地验收账号已核实，但承载平台的本机容器服务不可连接；同时 mediamtx 尚未加入受信安装目录。未更改共享签名目录 |
+| 平台安装/遥测读回 | 未完成：准备期间本机容器服务断开。收尾时服务恢复，普通账号访问安装目录返回403，保存的管理员凭据不适用当前实例；受信目录纳入也未获验证。未更改共享签名目录或借用其他插件身份 |
 | 现场摄像头 | 未测试；不能用合成媒体测试推断所有摄像头编码和公网网络兼容性 |
 
 复现：安装 FFmpeg、Python Playwright 与本机 Chrome，准备官方 MediaMTX 二进制后运行：
