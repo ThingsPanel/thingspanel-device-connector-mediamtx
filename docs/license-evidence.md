@@ -4,7 +4,7 @@
 
 官方 [MediaMTX v1.23.0](https://github.com/bluenviron/mediamtx/tree/0127b6324b581efb6d3400dcd800b7c94b012a31) 主仓 MIT。只参考 API 字段，不将服务器或第三方媒体库打包进镜像。官方 OpenAPI 只作为本地核对资料，不随仓分发。
 
-SDK v1.1.0 原归档没有 LICENSE。官方仓后续 LICENSE_SCOPE.md 明确把 Apache-2.0 授权追溯覆盖 fa39f24ea7bdcbe781029ec515713e7804250134；原文与 LICENSE 保留在 licenses/sdk/，未改旧模块或校验值。
+SDK v1.1.0 原归档没有 LICENSE。官方仓 [b9d144ebf337200717dd606f10512f69ebc5607b](https://github.com/ThingsPanel/device-connector-sdk-go/tree/b9d144ebf337200717dd606f10512f69ebc5607b) 的 LICENSE_SCOPE.md 明确把 Apache-2.0 授权追溯覆盖 fa39f24ea7bdcbe781029ec515713e7804250134；原文与 LICENSE 保留在 licenses/sdk/，未改旧模块或校验值。
 
 Kit 模板作为初始目录结构，源文件已独立重写；保留 SDK v1.1.0 接口契约和 Go 模块锁。其他依赖文本见 licenses/ 及 THIRD_PARTY_NOTICES.md。
 
