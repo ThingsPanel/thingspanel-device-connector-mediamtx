@@ -4,7 +4,7 @@
 
 | 层次 | 结果与范围 |
 | --- | --- |
-| 单元/模拟 | go test -race ./...、go vet ./... 通过；新旧 API、Basic/Bearer、分页、401/403/404/500、跳转拦截、URL 路径、绑定启动恢复/更新/凭据轮换/解绑、坏响应保留绑定和 SDK 路由 |
+| 单元/模拟 | go test -race ./...、go vet ./... 通过；新旧 API、Basic/Bearer、分页、401/403/404/500、跳转拦截、URL 路径、绑定启动恢复/更新/凭据轮换/解绑、坏响应保留绑定和 SDK 路由；本机隔离 Mosquitto 实测 MQTT QoS1 遥测/离线状态、同源合并和解绑期间无迟到上报 |
 | 真实上游 | 官方 MediaMTX 1.23.0 macOS arm64 二进制，Control API v3 真实认证和路径发现通过；非现场摄像头 |
 | 真实 HLS | FFmpeg 仅生成无声测试图，320×180 10fps H264 baseline；经隔离 HTTP 子路径代理解码 10 帧通过 |
 | 真实 WebRTC | Chrome headless 经 /rtc/ 子路径与 WHEP 播放，实际尺寸 320×180，捕获 12 个解码帧；API 读者数 2 |

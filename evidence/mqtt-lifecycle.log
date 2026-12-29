@@ -1,0 +1,4 @@
+=== RUN   TestActualMQTTBindingLifecycle
+--- PASS: TestActualMQTTBindingLifecycle (0.21s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-device-connector-mediamtx	(cached)
