@@ -1,0 +1,64 @@
+{
+  "platform_version": "1.4.10 CE local pinned image",
+  "plugin_version": "0.1.1",
+  "signed_install": "isolated Agent catalog, separate key; manual service registration via public API",
+  "shared_catalog_modified": false,
+  "checks": {
+    "platform_config_form": true,
+    "platform_path_discovery": {
+      "count": 2,
+      "external_number": "mtx-12af85c2daffc0a12deba536"
+    },
+    "real_platform_mqtt_telemetry_readback": true,
+    "tenant_scoped_runtime_reconciliation": true,
+    "other_tenant_cannot_discover_this_access": {
+      "http": 200,
+      "code": 101001
+    },
+    "source_disconnect_platform_readback": true
+  },
+  "device_observations": [
+    {
+      "expected": {
+        "api_reachable": 1,
+        "path_present": 1,
+        "ready": 1,
+        "reader_count": 0,
+        "poll_state": "ready",
+        "hls_playlist_url": "http://127.0.0.1:59488/synthetic/index.m3u8"
+      },
+      "actual": {
+        "api_reachable": 1,
+        "path_present": 1,
+        "ready": 1,
+        "reader_count": 0,
+        "poll_state": "ready",
+        "hls_playlist_url": "http://127.0.0.1:59488/synthetic/index.m3u8"
+      },
+      "observed_at": "2026-12-29T00:39:18.17184733Z"
+    },
+    {
+      "expected": {
+        "api_reachable": 1,
+        "ready": 0,
+        "poll_state": "not_ready"
+      },
+      "actual": {
+        "api_reachable": 1,
+        "ready": 0,
+        "poll_state": "not_ready"
+      },
+      "observed_at": "2026-12-29T00:39:58.121034657Z"
+    }
+  ],
+  "passed": false,
+  "error": "acceptance timeout: platform telemetry {'api_reachable': 1, 'ready': 1, 'poll_state': 'ready'}",
+  "full_sequence_passed": false,
+  "blocker": "Further sequence interrupted by local platform API refused connections/timeouts; backend-local Docker exec check also timed out. No shared service restart.",
+  "checks_not_completed": [
+    "access_config_update_reconciled",
+    "container_restart_restores_binding",
+    "api_unavailable_and_recovery_readback",
+    "platform_unbind_and_runtime_readback"
+  ]
+}

@@ -1,24 +1,31 @@
 # 验收记录
 
-日期：2026-12-29。源码 v0.1.0；模拟、真实媒体和平台分别记录。
+2026-12-29。本记录区分镜像准备、真实软件媒体链路和平台功能；不把独立测试签名当正式分发签名。
 
-| 层次 | 结果与范围 |
+| 验收层次 | 结果与边界 |
 | --- | --- |
-| 单元/模拟 | go test -race ./...、go vet ./... 通过；新旧 API、Basic/Bearer、分页、401/403/404/500、跳转拦截、URL 路径、绑定启动恢复/更新/凭据轮换/解绑、坏响应保留绑定和 SDK 路由；本机隔离 Mosquitto 实测 MQTT QoS1 遥测/离线状态、同源合并和解绑期间无迟到上报 |
-| 真实上游 | 官方 MediaMTX 1.23.0 macOS arm64 二进制，Control API v3 真实认证和路径发现通过；非现场摄像头 |
-| 真实 HLS | FFmpeg 仅生成无声测试图，320×180 10fps H264 baseline；经隔离 HTTP 子路径代理解码 10 帧通过 |
-| 真实 WebRTC | Chrome headless 经 /rtc/ 子路径与 WHEP 播放，实际尺寸 320×180，捕获 12 个解码帧；API 读者数 2 |
-| 断流恢复 | 停止合成发布后 online=false；重启发布后 online=true，原浏览器自动重新建立播放，媒体时间继续增长 |
-| 容器运行 | 本机 Docker 服务在准备期间断开；改由 [GitHub Actions 52414592789](https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx/actions/runs/52414592789) 验证 amd64 原生与 arm64 QEMU：非 root、只读根、drop-all capabilities、0.5CPU/128MiB 下健康和表单通过。固定摘要及架构镜像 ID 见 release/0.1.0/image-verification.json |
-| 平台安装/遥测读回 | 未完成：准备期间本机容器服务断开。收尾时服务恢复，普通账号访问安装目录返回403，保存的管理员凭据不适用当前实例；受信目录纳入也未获验证。未更改共享签名目录或借用其他插件身份 |
-| 现场摄像头 | 未测试；不能用合成媒体测试推断所有摄像头编码和公网网络兼容性 |
+| 单元/模拟 | go test -race、go vet 通过；新旧 API、分页、认证、错误/跳转、URL、绑定新增/更新/凭据轮换/解绑及 SDK 路由。隔离 Mosquitto 实测 QoS1、同源合并和解绑后无迟到上报通过 |
+| 真实媒体软件 | 官方 MediaMTX 1.23.0，320×180/10fps 无声合成 H264；HLS 经子路径代理解码10帧、Chrome WebRTC 解码12帧、readerCount=2、断流重连和浏览器续播通过。不是物理摄像头验收 |
+| 0.1.0 实际安装 | **不通过**。真实本地 Agent prepare 返回400；精确镜像配置含3个 OCI 标签，安装器拒绝任何 Config.Labels。此前容器健康检查不能替代这项安装验证 |
+| 0.1.1 双架构制品 | 修复仅涉及打包：来源/许可/提交改为 OCI 索引 annotations，运行镜像 Config.Labels 为空。GitHub Actions [52417821997](https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx/actions/runs/52417821997) 的 amd64 原生/arm64 QEMU 健康、表单和安装器元数据门槛通过；匿名镜像与CI摘要一致 |
+| 0.1.1 独立签名安装 | **通过**。独立本地 P-256 测试密钥和只含 mediamtx 的目录v2；官方现有Agent实际验签、prepare、grant、activate、status均通过。精确 arm64 image ID已核对，实际 UID65534:65534、只读根、64MiB/0.1CPU、cap-drop ALL、no-new-privileges。未修改共享签名目录 |
+| 真实平台核心接入 | **通过**。现有 ThingsPanel CE1.4.10 健康环境、专属测试租户；使用公开API登记本插件服务并签发租户受限运行身份。表单、发现2个路径、绑定合成源、真实MQTT遥测和HLS入口读回通过。此路径使用独立Agent安装与公开服务注册，不等同平台应用管理页的一键安装 |
+| 租户隔离 | **通过**。受限运行身份只读到本租户接入点；另一已有测试租户用同一接入点凭据发现设备被平台拒绝 |
+| 平台断流和恢复 | 源断流后 ready=0/not_ready 已读回；独立恢复探针记录源 online=true 后平台自动回到 ready=1。存在观察到读回的明显延迟；完整串联验证的45秒预算曾超时，不能据此承诺10秒端到端刷新 |
+| 尚未完成 | 接入点配置变更、容器重启恢复、管理API断开恢复、平台解绑的完整串联复测。准备更严格的新观察时间验证时，本机平台API先拒绝连接后持续超时，容器内部复核操作也超时；未重启共享服务 |
+| 正式安装入口 | 共享目录95条中未含mediamtx，本次未改该目录，应用管理页一键安装未验。独立签名材料只供本地验收，不能用作正式分发凭据 |
+| 正式投稿 | 原0.1.0投稿ID8951b982-c680-4c16-a080-f07e826541c9仍pending；本次只查状态，无重投/审批。0.1.1只生成待后续处理的候选清单 |
 
-复现：安装 FFmpeg、Python Playwright 与本机 Chrome，准备官方 MediaMTX 二进制后运行：
+收尾：原生媒体源和合成发布进程已停止。自建容器删除请求及专属平台数据清理因本机 API 超时未确认，需环境恢复后执行隔离清理脚本；插件激活租约15分钟、租户运行身份1小时。未重启共享服务。
+
+证据见 `evidence/platform-0129/`，新版本摘要、架构镜像ID和候选目录见 `release/0.1.1/`。原0.1.0回执保留，不能把它当0.1.1已投稿或已上架。
+
+## 媒体复现
+
+安装 FFmpeg、Python Playwright 与本机 Chrome，准备官方 MediaMTX 二进制：
 
 ```sh
 MEDIAMTX_BINARY=/path/to/mediamtx python3 scripts/live_media.py /path/to/evidence
 ```
 
-脚本只监听 127.0.0.1 的 59454、59480、59488、59489、59497 和 UDP 59419，使用临时随机 API 凭据，无音轨、不录制，结束清理自己启动的服务及发布进程。请确保端口空闲。生成 live-media.json、实际解码日志及合成画面截图。
-
-测试代理只用于隔离验收，不随插件运行。真实部署 TLS、跨域、鉴权、ICE/TURN 需要按站点检查。
+脚本只使用隔离回环端口和临时随机 API 凭据，不录制媒体，结束清理自己的进程。

@@ -1,0 +1,17 @@
+{
+  "image_id": "sha256:e2d6a7318de84ebe3345af2950304c90ea833e7dc655354ce99f562ba19ae04e",
+  "state": "running",
+  "memory_limit": 67108864,
+  "nano_cpus": 100000000,
+  "read_only_root": true,
+  "cap_drop": [
+    "ALL"
+  ],
+  "security_options": [
+    "no-new-privileges:true"
+  ],
+  "user": "65534:65534",
+  "image_config_labels": null,
+  "catalog_signature_verified": true,
+  "catalog_scope": "independent local test key; not formal distribution trust"
+}

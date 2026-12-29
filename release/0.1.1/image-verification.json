@@ -1,0 +1,28 @@
+{
+  "index_digest": "sha256:b88a6a98ca4164191c774af2c0ae10c3f29679ece108c7185851bfc62a26fdfe",
+  "anonymous_pull": true,
+  "source_commit": "04bec1595812109fb0df9880a6f64a94abb0de36",
+  "source_metadata_location": "OCI index annotations; image config labels absent",
+  "platforms": [
+    {
+      "architecture": "amd64",
+      "manifest_digest": "sha256:967de3d624000280e0deb34fbc6c60255b2bc8589bbd32fa547e3686db5f0ee7",
+      "image_id": "sha256:3cb8996748f3ec4896378d2c2e41effce4ef4c1025182280416e73c6c27a2546",
+      "user": "10001:10001",
+      "entrypoint": [
+        "/app"
+      ],
+      "config_labels": null
+    },
+    {
+      "architecture": "arm64",
+      "manifest_digest": "sha256:da54f776c7aba225fe7f91a170bd8a1048a092a6f8206c5b93bffe5d7a4bf318",
+      "image_id": "sha256:e2d6a7318de84ebe3345af2950304c90ea833e7dc655354ce99f562ba19ae04e",
+      "user": "10001:10001",
+      "entrypoint": [
+        "/app"
+      ],
+      "config_labels": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "error": "container preparation is outside the configured allowlist",
+  "preparation": {
+    "state": "unknown",
+    "active": false,
+    "instance": "",
+    "generation": 0,
+    "request_key": ""
+  }
+}

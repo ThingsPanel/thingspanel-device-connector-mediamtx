@@ -1,0 +1,82 @@
+[
+  {
+    "source_online": false,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 0,
+    "poll_state": "not_ready",
+    "observed_at": "2026-12-29T00:41:38.115065869Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 0,
+    "poll_state": "not_ready",
+    "observed_at": "2026-12-29T00:42:08.158817443Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 0,
+    "poll_state": "not_ready",
+    "observed_at": "2026-12-29T00:42:08.158817443Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 0,
+    "poll_state": "not_ready",
+    "observed_at": "2026-12-29T00:42:08.158817443Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 0,
+    "poll_state": "not_ready",
+    "observed_at": "2026-12-29T00:42:08.158817443Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 0,
+    "poll_state": "not_ready",
+    "observed_at": "2026-12-29T00:42:08.158817443Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 0,
+    "poll_state": "not_ready",
+    "observed_at": "2026-12-29T00:42:08.158817443Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 0,
+    "poll_state": "not_ready",
+    "observed_at": "2026-12-29T00:42:08.158817443Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 1,
+    "poll_state": "ready",
+    "observed_at": "2026-12-29T00:42:18.142170571Z"
+  },
+  {
+    "source_online": true,
+    "publisher_exit": null,
+    "api_reachable": 1,
+    "ready": 1,
+    "poll_state": "ready",
+    "observed_at": "2026-12-29T00:42:18.142170571Z"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "native_test_source": "stopped",
+  "synthetic_publishers": "stopped",
+  "owned_container_removal": "unconfirmed: Docker removal API requests timed out",
+  "dedicated_platform_test_data": "cleanup pending: local platform API unavailable",
+  "plugin_activation_lease_seconds": 900,
+  "tenant_runtime_identity_ttl_hours": 1,
+  "shared_services_restarted": false,
+  "shared_signing_directory_modified": false
+}

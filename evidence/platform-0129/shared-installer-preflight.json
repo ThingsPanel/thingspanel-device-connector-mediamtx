@@ -1,0 +1,6 @@
+{
+  "catalog_mediamtx_present": false,
+  "installation_record_present": false,
+  "separate_agent_catalog": true,
+  "admin_credential_source": "existing lab-login.private.json; no credential contents recorded"
+}

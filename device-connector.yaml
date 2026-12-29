@@ -6,7 +6,7 @@ metadata:
   connectorKey: mediamtx
   version: "0.1.1"
 spec:
-  image: ghcr.io/thingspanel/thingspanel-device-connector-mediamtx:0.1.1
+  image: ghcr.io/thingspanel/thingspanel-device-connector-mediamtx@sha256:b88a6a98ca4164191c774af2c0ae10c3f29679ece108c7185851bfc62a26fdfe
   httpPort: 9001
   healthCheckPath: /health
   mqttTopicPrefix: "plugin/mediamtx/"
