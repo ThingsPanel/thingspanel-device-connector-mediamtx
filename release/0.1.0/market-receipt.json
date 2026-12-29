@@ -1,0 +1,14 @@
+{
+  "id": "8951b982-c680-4c16-a080-f07e826541c9",
+  "plugin_id": "mediamtx",
+  "version": "0.1.0",
+  "category": "device",
+  "status": "pending",
+  "submitted_at": "2026-12-29T00:13:02.883113Z",
+  "image": "ghcr.io/thingspanel/thingspanel-device-connector-mediamtx@sha256:2c985811d2cb1bc39260ae71e0612ae22ab078a180e2aa3e19e369f5ead3acf7",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "license": "MIT (connector); dependency notices retained"
+}

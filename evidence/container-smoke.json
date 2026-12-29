@@ -1,0 +1,31 @@
+{
+  "run_url": "https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx/actions/runs/52414592789",
+  "status": "success",
+  "image_digest": "sha256:2c985811d2cb1bc39260ae71e0612ae22ab078a180e2aa3e19e369f5ead3acf7",
+  "amd64": "native GitHub runner",
+  "arm64": "QEMU on GitHub runner",
+  "runtime_limits": {
+    "uid_gid": "10001:10001",
+    "read_only_root": true,
+    "capabilities": "ALL dropped",
+    "no_new_privileges": true,
+    "cpu": 0.5,
+    "memory": "128MiB"
+  },
+  "health": {
+    "amd64": {
+      "instanceID": "ci-amd64",
+      "serviceIdentifier": "mediamtx",
+      "status": "ok"
+    },
+    "arm64": {
+      "instanceID": "ci-arm64",
+      "serviceIdentifier": "mediamtx",
+      "status": "ok"
+    }
+  },
+  "form_fields_verified": [
+    "base_url",
+    "webrtc_base_url"
+  ]
+}

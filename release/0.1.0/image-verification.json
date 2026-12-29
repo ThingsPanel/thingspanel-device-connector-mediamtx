@@ -1,0 +1,26 @@
+{
+  "index_digest": "sha256:2c985811d2cb1bc39260ae71e0612ae22ab078a180e2aa3e19e369f5ead3acf7",
+  "anonymous_pull": true,
+  "platforms": [
+    {
+      "architecture": "amd64",
+      "manifest_digest": "sha256:d1d1879586728928a7979d3e7acc8cabd2ece9d8783a00f4dac47c6ae4db66f3",
+      "image_id": "sha256:653fd5fb2c69db7b185c3b20451d9814d1b0129cf02dcc39a1e6485e8e21c372",
+      "user": "10001:10001",
+      "entrypoint": [
+        "/app"
+      ],
+      "source_commit": "20bb8bf3da9eda73d93847bacfc8ce39d1e09ba0"
+    },
+    {
+      "architecture": "arm64",
+      "manifest_digest": "sha256:e0064505f242ad8157d0fced74f13e8d8fd320cfb0d75b2535e215c189bc33d5",
+      "image_id": "sha256:2a553cfd81716d5b297647f69461fdc4e739a9c97f5f7ae007c408ee68327d91",
+      "user": "10001:10001",
+      "entrypoint": [
+        "/app"
+      ],
+      "source_commit": "20bb8bf3da9eda73d93847bacfc8ce39d1e09ba0"
+    }
+  ]
+}

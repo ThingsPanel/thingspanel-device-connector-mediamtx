@@ -1,0 +1,47 @@
+{
+  "plugin_id": "mediamtx",
+  "version": "0.1.0",
+  "name": "MediaMTX 视频服务接入",
+  "category": "device",
+  "summary": "面向安防消防视频运维，通过现有 MediaMTX Control API 发现视频路径，采集源就绪状态和读者数量，提供 HLS、WebRTC 与 WHEP 播放入口。只读接入，不转流、转码或存储视频。",
+  "repository_url": "https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx",
+  "documentation_url": "https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx/blob/20bb8bf3da9eda73d93847bacfc8ce39d1e09ba0/README.md",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "license": "MIT (connector); dependency notices retained",
+  "changelog": "首次发布：MediaMTX Control API v3 只读路径发现、状态与读者数映射、服务绑定对账，以及可配置代理子路径的 HLS/WebRTC 播放入口。",
+  "content": {
+    "use_cases": [
+      "园区安防消防视频服务的路径与输入源状态监测",
+      "已有 MediaMTX 服务的视频运维与按需浏览器播放入口接入"
+    ],
+    "prerequisites": [
+      "已有可访问的 MediaMTX 服务并启用 Control API v3，插件使用专用受控网络及相应 API 认证。",
+      "ThingsPanel 支持托管插件身份、服务接入、设备绑定和 MQTT 遥测；安装维护方须先将 mediamtx 纳入目标环境受信签名目录。",
+      "浏览器可访问 HLS/WebRTC HTTP(S) 入口；WebRTC 另需正确的 ICE 地址、端口或 TURN。插件不提供转码。"
+    ],
+    "setup_steps": [
+      "管理员安装插件后，由租户创建 MediaMTX 接入点，填写 Control API 根地址。Basic 用户名/密码与 Bearer Token 二选一。",
+      "按需配置浏览器 HLS 和 WebRTC 地址，可带反向代理子路径；地址不得嵌入凭据或查询令牌。",
+      "发现并选择视频路径绑定，查看 api_reachable、ready、reader_count、poll_state 和 observed_at。",
+      "使用现有服务提供的 HLS 页面/播放列表或 WebRTC/WHEP 入口观看；播放授权由原服务或反向代理管理。"
+    ],
+    "faq": [
+      {
+        "question": "API 可读但视频打不开怎么办？",
+        "answer": "检查浏览器播放地址、证书、代理前缀和播放授权。WebRTC 还需检查 ICE 端口、地址、TURN 与浏览器编码兼容性。管理 API 可达不代表浏览器媒体链路可达。"
+      },
+      {
+        "question": "服务不可达和视频断流如何区分？",
+        "answer": "api_error 与 api_reachable=0 表示本次管理请求失败，不会伪造读者数。not_ready 表示请求成功但源未就绪；path_missing 表示路径本次不存在。结合 observed_at 判断平台保留的旧值。"
+      },
+      {
+        "question": "是否内置视频服务器、录像或摄像头控制？",
+        "answer": "不内置。插件只读取现有 MediaMTX 路径列表和状态、提供播放入口，不转流、转码、存储或下发摄像头控制。"
+      }
+    ]
+  },
+  "image": "ghcr.io/thingspanel/thingspanel-device-connector-mediamtx@sha256:2c985811d2cb1bc39260ae71e0612ae22ab078a180e2aa3e19e369f5ead3acf7"
+}
