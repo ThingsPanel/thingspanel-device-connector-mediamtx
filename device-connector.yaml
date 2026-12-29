@@ -4,9 +4,9 @@ metadata:
   name: mediamtx
   displayName: "MediaMTX 视频服务接入"
   connectorKey: mediamtx
-  version: "0.1.0"
+  version: "0.1.1"
 spec:
-  image: ghcr.io/thingspanel/thingspanel-device-connector-mediamtx@sha256:2c985811d2cb1bc39260ae71e0612ae22ab078a180e2aa3e19e369f5ead3acf7
+  image: ghcr.io/thingspanel/thingspanel-device-connector-mediamtx:0.1.1
   httpPort: 9001
   healthCheckPath: /health
   mqttTopicPrefix: "plugin/mediamtx/"

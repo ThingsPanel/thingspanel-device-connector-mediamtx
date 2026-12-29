@@ -1,6 +1,6 @@
 {
   "id": "mediamtx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "service",
   "description": "MediaMTX path monitoring and playback links",
   "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",

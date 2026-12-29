@@ -35,11 +35,11 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/thingspanel/thingspanel-device-connector-mediamtx:0.1.0
-          labels: |
-            org.opencontainers.image.source=https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx
-            org.opencontainers.image.licenses=MIT
-            org.opencontainers.image.revision=${{ github.sha }}
+          tags: ghcr.io/thingspanel/thingspanel-device-connector-mediamtx:0.1.1
+          annotations: |
+            index:org.opencontainers.image.source=https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx
+            index:org.opencontainers.image.licenses=MIT
+            index:org.opencontainers.image.revision=${{ github.sha }}
       - run: echo '${{ steps.publish.outputs.digest }}' > image-digest.txt
         if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
       - uses: actions/upload-artifact@v4
@@ -76,6 +76,8 @@ jobs:
             curl -fsS http://127.0.0.1:19001/health
             curl -fsS http://127.0.0.1:19001/api/v1/form/config > form-$arch.json
             python3 -c 'import json,sys; x=json.load(open(sys.argv[1])); assert "base_url" in str(x) and "webrtc_base_url" in str(x)' form-$arch.json
+            docker image inspect "$(docker inspect mtx-smoke-$arch --format '{{.Image}}')" > image-$arch.json
+            python3 -c 'import json,sys; c=json.load(open(sys.argv[1]))[0]["Config"]; assert not c.get("Labels") and not c.get("Volumes") and not c.get("OnBuild"), "Agent rejects labels, volumes or OnBuild metadata"' image-$arch.json
             docker inspect mtx-smoke-$arch --format '{{.Config.User}} {{.HostConfig.ReadonlyRootfs}}'
             docker rm -f mtx-smoke-$arch
           done

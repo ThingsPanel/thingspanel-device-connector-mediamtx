@@ -4,6 +4,8 @@
 
 只读取现有服务的 Control API，不提供转流、转码、录像和存储。观看时浏览器直接访问现有 MediaMTX。
 
+签名 Agent 安装请使用 0.1.1 或更新版本。0.1.0 镜像带有安装器不接受的配置标签，不适用于该安装链路。
+
 ## 准备与兼容
 
 需要 MediaMTX Control API v3 的 `GET /v3/paths/list`。支持旧版 ready/readers 和新版 online/readerCount。实测版本及边界见 [验收记录](docs/acceptance.md)。发现对象是已实例化路径，不把尚未使用的通配符规则当成具体摄像头。
