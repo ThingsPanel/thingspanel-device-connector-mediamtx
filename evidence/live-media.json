@@ -1,0 +1,21 @@
+{
+  "upstream_version": "1.23.0",
+  "media": "synthetic testsrc2 320x180 10fps H264 baseline, silent",
+  "platform_install": "not_run",
+  "checks": {
+    "control_api_v3": true,
+    "source_ready": true,
+    "hls_reverse_proxy_decoded_frames": 10,
+    "webrtc_reverse_proxy_browser": {
+      "width": 320,
+      "height": 180,
+      "currentTime": 1.045905,
+      "decodedFrames": 12
+    },
+    "active_readers_observed": 2,
+    "source_disconnect_detected": true,
+    "source_reconnect_detected": true,
+    "webrtc_playback_resumed": true
+  },
+  "passed": true
+}

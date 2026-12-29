@@ -1,0 +1,5 @@
+=== RUN   TestRealControlAPI
+    mediamtx_test.go:205: real upstream paths: 2
+--- PASS: TestRealControlAPI (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-device-connector-mediamtx	0.369s

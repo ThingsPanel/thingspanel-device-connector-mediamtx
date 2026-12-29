@@ -1,0 +1,23 @@
+apiVersion: device-connector/v1alpha1
+kind: DeviceConnectorManifest
+metadata:
+  name: mediamtx
+  displayName: "MediaMTX 视频服务接入"
+  connectorKey: mediamtx
+  version: "0.1.0"
+spec:
+  image: ghcr.io/thingspanel/thingspanel-device-connector-mediamtx:0.1.0
+  httpPort: 9001
+  healthCheckPath: /health
+  mqttTopicPrefix: "plugin/mediamtx/"
+  deviceTypeSupport: direct
+  httpCallbacksEnabled: true
+  additionalInfo:
+    integration_kind: service_access
+  envVars:
+    SERVICE_SYNC_INTERVAL: "60s"
+  resources:
+    cpuRequest: "50m"
+    memoryRequest: "32Mi"
+    cpuLimit: "500m"
+    memoryLimit: "128Mi"

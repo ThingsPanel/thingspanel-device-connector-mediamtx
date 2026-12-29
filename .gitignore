@@ -1,0 +1,9 @@
+.DS_Store
+.cache/
+work/
+*.private.*
+*.test
+*.tar
+*.tar.gz
+coverage.out
+connector
