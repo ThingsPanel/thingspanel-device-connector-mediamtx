@@ -1,0 +1,15 @@
+{
+  "documentation_http": 200,
+  "documentation_utf8": true,
+  "title": "MediaMTX 视频服务接入使用指南 | ThingsPanel",
+  "internal_process_terms_found": [],
+  "summary_uses_readers_not_viewer_headcount": true,
+  "public_requirements_retained": [
+    "Control API v3",
+    "signed plugin installation support",
+    "managed identity",
+    "MQTT",
+    "HLS/WebRTC/ICE/TURN"
+  ],
+  "no_simulation_or_acceptance_claims": true
+}

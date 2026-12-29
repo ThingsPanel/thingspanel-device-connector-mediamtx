@@ -1,0 +1,20 @@
+{
+  "id": "7e8b4370-7df9-489f-a689-1d9f4ec00f4d",
+  "plugin_id": "mediamtx",
+  "version": "0.1.1",
+  "category": "device",
+  "status": "pending",
+  "submitted_at": "2026-12-29T01:17:38.003585Z",
+  "image": "ghcr.io/thingspanel/thingspanel-device-connector-mediamtx@sha256:b88a6a98ca4164191c774af2c0ae10c3f29679ece108c7185851bfc62a26fdfe",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "license": "MIT (connector); dependency notices retained",
+  "documentation_url": "https://r.thingspanel.cn/guides/mediamtx-0.1.1.html",
+  "checked_at": "2026-12-29T01:17:39.539583+00:00",
+  "same_publisher_as_original": true,
+  "old_version_status": "rejected",
+  "submitted_this_run": true,
+  "approval_performed": false
+}

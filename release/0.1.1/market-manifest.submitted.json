@@ -1,0 +1,51 @@
+{
+  "plugin_id": "mediamtx",
+  "version": "0.1.1",
+  "name": "MediaMTX 视频服务接入",
+  "category": "device",
+  "summary": "集中查看 MediaMTX 视频路径、视频源就绪状态和读者数量。值班人员可以从 HLS、WebRTC 或 WHEP 入口打开视频，继续使用原有播放授权。",
+  "repository_url": "https://github.com/ThingsPanel/thingspanel-device-connector-mediamtx",
+  "documentation_url": "https://r.thingspanel.cn/guides/mediamtx-0.1.1.html",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "license": "MIT (connector); dependency notices retained",
+  "changelog": "改进镜像与安装器的兼容性，原有接入配置和数据字段保持不变。",
+  "content": {
+    "use_cases": [
+      "园区安防消防视频服务的路径与输入源状态监测",
+      "已有 MediaMTX 服务的视频运维与按需浏览器播放入口接入"
+    ],
+    "prerequisites": [
+      "已有可访问的 MediaMTX 服务并启用 Control API v3，插件使用专用受控网络及相应 API 认证。",
+      "安装环境需支持 MediaMTX 签名插件、托管身份、服务接入、设备绑定和 MQTT 遥测。",
+      "浏览器可访问 HLS/WebRTC HTTP(S) 入口；WebRTC 另需正确的 ICE 地址、端口或 TURN。插件不提供转码。"
+    ],
+    "setup_steps": [
+      "管理员安装插件后，由租户创建 MediaMTX 接入点，填写 Control API 根地址。Basic 用户名/密码与 Bearer Token 二选一。",
+      "按需配置浏览器 HLS 和 WebRTC 地址，可带反向代理子路径；地址不得嵌入凭据或查询令牌。",
+      "发现并选择视频路径绑定，查看 api_reachable、ready、reader_count、poll_state 和 observed_at。",
+      "通过原有 HLS 页面、播放列表或 WebRTC/WHEP 入口观看。视频转流、转码和存储由原有服务负责。"
+    ],
+    "faq": [
+      {
+        "question": "API 可读但视频打不开怎么办？",
+        "answer": "检查浏览器播放地址、证书、代理前缀和播放授权。WebRTC 还需检查 ICE 端口、地址、TURN 与浏览器编码兼容性。管理 API 可达不代表浏览器媒体链路可达。"
+      },
+      {
+        "question": "服务不可达和视频断流如何区分？",
+        "answer": "api_error 且 api_reachable=0 表示管理接口不可达。not_ready 表示视频源尚未就绪，path_missing 表示未找到该路径。请结合 observed_at 查看最近一次采集时间。"
+      },
+      {
+        "question": "是否内置视频服务器、录像或摄像头控制？",
+        "answer": "不内置。插件只读取现有 MediaMTX 路径列表和状态、提供播放入口，不转流、转码、存储或下发摄像头控制。"
+      },
+      {
+        "question": "读者数量是否等于实际观看人数？",
+        "answer": "不是。reader_count 来自 MediaMTX 的 readerCount 或旧版 readers 数组长度，表示服务端读取会话。HLS 等输出可能复用读取会话，不能将它直接当作观看人数。"
+      }
+    ]
+  },
+  "image": "ghcr.io/thingspanel/thingspanel-device-connector-mediamtx@sha256:b88a6a98ca4164191c774af2c0ae10c3f29679ece108c7185851bfc62a26fdfe"
+}
