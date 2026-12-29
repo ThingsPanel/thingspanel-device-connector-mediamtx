@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "error": "an earlier start or stop outcome is unresolved; owner review is required",
+  "stage": "activation during full-sequence retest",
+  "not_overridden": true
+}

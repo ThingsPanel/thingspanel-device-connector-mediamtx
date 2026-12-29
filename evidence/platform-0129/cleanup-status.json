@@ -1,10 +1,11 @@
 {
   "native_test_source": "stopped",
   "synthetic_publishers": "stopped",
-  "owned_container_removal": "confirmed: isolated Agent, helper and exact prepared container all removed",
-  "dedicated_platform_test_data": "cleanup pending: local platform API unavailable",
+  "owned_container_removal": "confirmed for both test rounds: isolated Agents, helpers and exact prepared containers all removed",
+  "dedicated_platform_test_data": "access point, service registration and runtime-identity revocation cleanup pending local API recovery",
   "plugin_activation_lease_seconds": 900,
   "tenant_runtime_identity_ttl_hours": 1,
   "shared_services_restarted": false,
-  "shared_signing_directory_modified": false
+  "shared_signing_directory_modified": false,
+  "old_synthetic_device": "deleted through tenant API before final retest"
 }
